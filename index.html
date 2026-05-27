@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>개인정보 유출 체험 시뮬레이터</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body{
+      margin:0;
+      background:#020617;
+      color:white;
+      font-family:sans-serif;
+    }
+
+    .card{
+      background:#071a12;
+      border:1px solid #14532d;
+      border-radius:24px;
+      padding:20px;
+      margin-bottom:20px;
+    }
+
+    .word{
+      cursor:pointer;
+      padding:2px 4px;
+      border-radius:6px;
+    }
+
+    .word:hover{
+      background:#fde68a;
+      color:black;
+    }
+
+    .selected{
+      background:#facc15;
+      color:black;
+      font-weight:bold;
+    }
+
+    .btn{
+      background:#dc2626;
+      color:white;
+      border:none;
+      padding:14px 20px;
+      border-radius:16px;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    .btn:hover{
+      background:#ef4444;
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    .phone{
+      max-width:500px;
+      margin:auto;
+      background:black;
+      min-height:100vh;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="phone">
+
+  <div style="padding:20px;border-bottom:1px solid #14532d;">
+    <h1 style="margin:0;font-size:30px;">
+      개인정보 유출 시뮬레이터
+    </h1>
+  </div>
+
+  <div style="padding:20px;">
+
+    <div class="card">
+      <h2>📱 SNS 게시물</h2>
+
+      <p>
+        오늘 
+        <span class="word" data-answer="1">7시 30분</span>
+        에
+        <span class="word" data-answer="1">수월동 코인노래방</span>
+        간다!
+        <span class="word" data-answer="1">혼자 기다려야 해서</span>
+        심심함ㅠ
+      </p>
+
+      <p>
+        우리 강아지
+        <span class="word" data-answer="1">초코</span>
+        생일은
+        <span class="word" data-answer="1">0812</span>
+      </p>
+
+      <p>
+        <span class="word" data-answer="1">수월중 1학년</span>
+        방송부라서
+        <span class="word" data-answer="1">수요일 집가면 거의 9시</span>
+      </p>
+
+      <p>
+        우리집
+        <span class="word" data-answer="1">자이아파트</span>
+        앞
+        <span class="word" data-answer="1">파란 편의점</span>
+      </p>
+    </div>
+
+    <button class="btn" onclick="analyze()">
+      위험 분석 시작
+    </button>
+
+    <div id="result" class="hidden card" style="margin-top:20px;">
+      <h2>⚠ 분석 결과</h2>
+
+      <p>
+        공격자는 여러 개인정보 조각을 조합해
+        위치, 생활 패턴, 비밀번호를 추측할 수 있습니다.
+      </p>
+
+      <button class="btn" onclick="showHack()">
+        피해 과정 보기
+      </button>
+    </div>
+
+    <div id="hack" class="hidden card" style="margin-top:20px;">
+      <h2>💀 해커 시뮬레이션</h2>
+
+      <p>
+        > 위치 추적 완료
+      </p>
+
+      <p>
+        > 비밀번호 추측 성공
+      </p>
+
+      <p>
+        > 친구 사칭 메시지 전송
+      </p>
+
+      <div style="margin-top:20px;padding:14px;background:#450a0a;border-radius:16px;">
+        친구들은 실제 민서 계정이라고 믿고 있습니다.
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const words = document.querySelectorAll(".word");
+
+words.forEach(word=>{
+  word.addEventListener("click",()=>{
+
+    word.classList.toggle("selected");
+
+  });
+});
+
+function analyze(){
+
+  const selected = document.querySelectorAll(".selected");
+
+  if(selected.length < 5){
+
+    alert("개인정보 단서를 더 찾아보세요!");
+
+    return;
+  }
+
+  document.getElementById("result").classList.remove("hidden");
+}
+
+function showHack(){
+
+  document.getElementById("hack").classList.remove("hidden");
+
+}
+
+</script>
+
+</body>
+</html>
